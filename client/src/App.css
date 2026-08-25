@@ -1,0 +1,97 @@
+:root {
+  --base:     #1e1e2e;
+  --surface:  #313244;
+  --overlay:  #6c7086;
+  --text:     #cdd6f4;
+  --subtext:  #a6adc8;
+  --mauve:    #cba6f7;
+  --green:    #a6e3a1;
+  --red:      #f38ba8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--text);
+  font-family: "JetBrainsMono Nerd Font", ui-monospace, monospace;
+}
+
+.app {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--surface);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 { margin: 0; font-size: 1.5rem; color: var(--mauve); }
+.counter { color: var(--subtext); font-size: 0.875rem; }
+
+.muted { color: var(--overlay); }
+
+.error {
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  border-left: 3px solid var(--red);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.new-task, .edit-form { display: flex; gap: 0.5rem; }
+.new-task { margin-bottom: 1.5rem; }
+.edit-form { flex: 1; }
+
+input[type="text"], .new-task input, .edit-form input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 2px solid var(--mauve);
+  outline-offset: 2px;
+}
+
+button {
+  padding: 0.5rem 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: var(--overlay); }
+button.danger:hover { background: var(--red); color: var(--base); }
+
+.task-list { list-style: none; padding: 0; margin: 0; }
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--surface);
+}
+
+.task .title { flex: 1; }
+.task.done .title { color: var(--overlay); text-decoration: line-through; }
+
+.task input[type="checkbox"] { accent-color: var(--green); width: 1rem; height: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background 120ms ease; }
+}

@@ -103,7 +103,7 @@ tasksRouter.patch("/:id", async (req, res, next) => {
 tasksRouter.delete("/:id", async (req, res, next) => {
 	try {
 		const id = Number(req.params.id);
-		if (!Number.isIntegers(id)) {
+		if (!Number.isInteger(id)) {
 			return res.status(400).json({ error: "id must be an integer" });
 		}
 

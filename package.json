@@ -1,0 +1,27 @@
+{
+  "name": "taskboard",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "concurrently -napi, web -c magenta, cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guy5116/Taskboard-JS-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/guy5116/Taskboard-JS-/issues"
+  },
+  "homepage": "https://github.com/guy5116/Taskboard-JS-#readme",
+  "private": "true",
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  }
+}
